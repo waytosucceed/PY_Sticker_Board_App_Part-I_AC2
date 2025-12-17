@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenges</title>
+    <link rel="icon" type="image/x-icon" href="Logo_last.png" />
+    <link rel="stylesheet" href="styles1.css">
+    <!-- Optional: Font Awesome for Eye Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        main {
+            width: 90%;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            padding-top: 60px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 80%;
+        }
+
+        .close {
+            position: absolute;
+            top: 30px;
+            right: 35px;
+            color: #ffffff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #ff0000;
+        }
+
+        .eye-icon {
+            cursor: pointer;
+            font-size: 1.2rem;
+            margin-left: 10px;
+            color: #333;
+            display: none;
+            /* Hidden initially */
+        }
+
+        .eye-icon:hover {
+            color: #007BFF;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+
+    <p style="text-align: center; font-size: 1.7rem; font-weight: bold; margin-bottom: 0;">
+        Challenges
+        👉🏽
+        <a href="https://github.com/WayToSucceed-Coding/Song-Player-Template.git" target="_blank"
+            class="button">Open Template</a>
+    </p>
+
+    <main>
+        <section id="activity1">
+            <h2>Challenge Activity: Song Player
+
+            </h2>
+            <p>
+                In this challenge activity, you'll create a Song Player app that opens a file chooser pop-up, allows you to select audio files from your computer, and plays them instantly. 
+            
+            </p>
+            
+
+                    <button class="show-answer-btn" id="show-answer-btn1">Output</button>
+                    <i class="fas fa-eye eye-icon" id="eyeIcon" title="View Image"></i>
+                    <img src="./images/Image_63.gif" class="answer-img" id="answer-img1" alt="Student selection example"
+                        style="width: 50%; display: none;">
+               
+
+
+
+            <p style="font-size: 1.4rem;">
+                
+                <b style="color: blueviolet;">
+                    Step 1: Understand the Template Code
+                </b>
+            <ul>
+                <li>
+                    Open the provided template file <b>main.py</b> in your <b>SongPlayerApp</b> folder
+                </li>
+                <li>
+                    The template already includes:
+                    <ul>
+                        <li>Basic imports for <b>App, FloatLayout, Button, FileChooserIconView, Popup</b></li>
+<li><b>SongPlayer</b> class with <b>build()</b> method</li>
+<li>"Open Song" button positioned in the center</li>
+<li>Empty <b>open_filechooser()</b> method with nested <b>play_song()</b> function</li>
+                    </ul>
+                </li>
+            </ul>
+           <div style="justify-content: center; display: flex; "> <img width="55%" src="./images/Image_64.png" alt="">
+            </div>
+            </p>
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Step 2: Import SoundLoader
+                </b>
+            <ul>
+               <li>
+                At the top of the file, add import: <b>from kivy.core.audio import SoundLoader</b>
+               </li>
+            </ul>
+
+            <div style="justify-content: center; display: flex; "> <img width="50%" src="./images/Image_65.png" alt="">
+            </div>
+
+            </p>
+
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Step 3: Create Popup Layout
+                </b>
+            <ul>
+               <li>
+                Inside <b>open_filechooser()</b> method, after play_song() function, create: <b>box = FloatLayout()</b>
+               </li>
+               <li>
+                Add to layout: <b>layout.add_widget(self.title_label)</b>
+               </li>
+            </ul>
+            <div style="justify-content: center; display: flex; "> <img width="50%" src="./images/Image_66.png" alt="">
+            </div>
+            </p>
+
+
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Step 4: Add File Chooser to Popup
+                </b>
+
+            <ul>
+                <li>
+                    Inside <b>open_filechooser()</b> method, after creating <b>box</b>, add: <b>chooser = FileChooserIconView(filters=['*.mp3', '*.wav'])</b>
+                </li>
+                <li>
+                    Add to box layout: <b>box.add_widget(chooser)</b>
+                </li>
+            </ul>
+            <div style="justify-content: center; display: flex; "> <img width="60%" src="./images/Image_67.png" alt="">
+            </div>
+
+            </p>
+
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Step 5: Add Play Button to Popup
+                </b>
+
+            <ul>
+                <li>
+                    Inside <b>open_filechooser()</b> method, after adding chooser, create: <br><b>select_btn = Button(text="Play", size_hint=(1, 0.1), pos_hint={'x':0, 'y':0})</b>
+                </li>
+                <li>
+                    Add to box layout: <b>box.add_widget(select_btn)</b>
+                </li>
+            </ul>
+            <div style="justify-content: center; display: flex; "> <img width="80%" src="./images/Image_68.png" alt="">
+            </div>
+
+            </p>
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Step 6: Create and Open Popup
+                </b>
+
+            <ul>
+                <li>
+                    Inside <b>open_filechooser()</b> method, after adding select_btn to box, create: 
+                    <br><b>popup = Popup(title="Select Song", content=box, size_hint=(0.9, 0.9))</b>
+                </li>
+                <li>
+                    Open the popup at the end of method: <b>popup.open()</b>
+                </li>
+            </ul>
+            <div style="justify-content: center; display: flex; "> <img width="70%" src="./images/Image_69.png" alt="">
+            </div>
+
+            </p>
+
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Step 7: Implement play_song Function
+                </b>
+
+            <ul>
+                <li>Inside the <b>play_song()</b> function, replace <b>pass</b> with: <b>if chooser.selection:</b></li>
+<li>Inside the if block, load the song: 
+<br><b>song = SoundLoader.load(chooser.selection[0])</b></li>
+<li>Check if song loaded successfully: 
+<br><b>if song:</b></li>
+<li>Inside the <b>if song:</b> block, play the song: 
+<br><b>song.play()</b></li>
+<li>Close the popup after the <b>if sound:</b> block: <b>popup.dismiss()</b></li>
+            </ul>
+            <div style="justify-content: center; display: flex; "> <img width="45%" src="./images/Image_70.png" alt="">
+            </div>
+
+            </p>
+
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Step 8: Bind Play Button
+                </b>
+
+            <ul>
+                <li>
+                    Inside <b>open_filechooser()</b> method, after defining <b>play_song</b> function and before <b>popup.open()</b>, add: <b>select_btn.bind(on_press=play_song)</b>
+                </li>
+            </ul>
+            <div style="justify-content: center; display: flex; "> <img width="60%" src="./images/Image_71.png" alt="">
+            </div>
+
+            </p>
+
+           
+            <br><br>
+        </section>
+    </main>
+
+    <button class="goback" onclick="window.location.href='index.html'">Go Back</button>
+    <br>
+
+    <!-- Modal HTML -->
+    <div id="imageModal" class="modal">
+        <span class="close" id="closeModal">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Get elements safely
+            const showCodeBtn = document.getElementById('show-answer-btn2');
+            const codeImg = document.getElementById('answer-img2');
+
+            const showOutputBtn = document.getElementById('show-answer-btn1');
+            const outputImg = document.getElementById('answer-img1');
+            const eyeIcon = document.getElementById('eyeIcon');
+
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const closeModal = document.getElementById('closeModal');
+
+            // Initialize display state
+            if (codeImg) codeImg.style.display = 'none';
+            if (outputImg) outputImg.style.display = 'none';
+            if (eyeIcon) eyeIcon.style.display = 'none';
+
+            // Show/Hide Code
+            if (showCodeBtn && codeImg) {
+                showCodeBtn.addEventListener('click', function () {
+                    if (codeImg.style.display === 'none' || codeImg.style.display === '') {
+                        codeImg.style.display = 'block';
+                        this.textContent = 'Hide Code';
+                    } else {
+                        codeImg.style.display = 'none';
+                        this.textContent = 'Show Code';
+                    }
+                });
+            }
+
+            // Show/Hide Output
+            if (showOutputBtn && outputImg && eyeIcon) {
+                showOutputBtn.addEventListener('click', function () {
+                    if (outputImg.style.display === 'none' || outputImg.style.display === '') {
+                        outputImg.style.display = 'block';
+                        eyeIcon.style.display = 'inline';
+                        this.textContent = 'Hide Output';
+                    } else {
+                        outputImg.style.display = 'none';
+                        eyeIcon.style.display = 'none';
+                        this.textContent = 'Output';
+                    }
+                });
+            }
+
+            // Eye Icon -> Show Modal
+            if (eyeIcon && modal && modalImg) {
+                eyeIcon.addEventListener('click', function () {
+                    modal.style.display = 'block';
+                    modalImg.src = './images/Image_48.gif'; // Update path if dynamic
+                });
+            }
+
+            // Close Modal Button
+            if (closeModal && modal) {
+                closeModal.addEventListener('click', function () {
+                    modal.style.display = 'none';
+                });
+            }
+
+            // Click outside modal to close
+            if (modal) {
+                window.addEventListener('click', function (e) {
+                    if (e.target === modal) {
+                        modal.style.display = 'none';
+                    }
+                });
+            }
+        });
+    </script>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python -Activities</title>
+    <link rel="icon" type="image/x-icon" href="Logo_last.png" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <style>
+        .output-image {
+            display: none;
+            margin-top: 20px;
+            width: 70%;
+            border: 2px solid #ccc;
+        }
+
+        #toggleBtn {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+    </style>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+
+    <!-- <p style="text-align: center; font-size: 1.7rem; font-weight: bold; margin-bottom: 0;">Mini Activity</p> -->
+    <p style="text-align: center; font-size: 1.7rem; font-weight: bold; margin-bottom: 0;">Activity
+        👉🏽<a href="https://github.com/WayToSucceed-Coding/Stickerboard-Template.git" target="_blank"
+            class="button">Open Template</a>
+    </p>
+    <!-- <p style="text-align: center; font-size: 1.7rem; font-weight: bold; margin-bottom: 0;">Let's consider you are building a social media app for connecting people with similar hobbies. <br>A social media app requires you to store details of registered people.</p> -->
+    <main style="width: 90%;">
+        <section id="activity1">
+            <h2>Activity: Stickerboard App Part-1</h2>
+
+
+
+            <button id="toggleBtn" class="show-answer-btn ">Show Output</button>
+
+            <div id="imageContainer">
+                <img class="output-image" style="width: 50%;" src="./images/Image_51.gif" alt="Output Image 1" />
+            </div>
+
+
+            <!-- <ul style="font-size: 1.4rem;">
+                <li>Watches a folder live</li>
+                <li>Prints a message when a file is added, moved, deleted, or modified</li>
+            </ul> -->
+
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Step 1: Download the Activity Template and Examine Code
+
+                </b>
+                <ul>
+                    <li>Download the Activity Template and open it in Visual Studio Code</li>
+<li>Run the template code to see the basic app structure</li>
+<li>Understand what each part of the template does</li>
+
+                </ul>
+            <div style="justify-content: center; display: flex; "> <img width="65%" src="./images/Image_52.png" alt="">
+            </div>
+            </p>
+            <p>
+                <b style="color: blueviolet;">Step 2: Create a Dedicated Board Area</b>
+                <ul>
+                   <li>Inside <b>build()</b> method, after creating <b>save_btn</b> and before <b>return self.main_layout</b>, create a board layout: 
+<br><b>self.board = FloatLayout(size_hint=(0.9, 0.8), pos_hint={'x':0.05, 'y':0.05})</b></li>
+<li>Add board to main layout: <b>self.main_layout.add_widget(self.board)</b></li>
+                </ul>
+                
+                <div style="justify-content: center; display: flex; "> <img width="65%" src="./images/Image_53.png" alt="">
+                    
+            </div>
+            </p>
+            <p>
+                <b style="color: blueviolet;">Step 3: Import Required Widgets for Popup</b>
+                <ul>
+                    <li>
+                        At the top of the file, add imports:
+                        <ul>
+                            <li><b>from kivy.uix.popup import Popup</b></li>
+<li><b>from kivy.uix.filechooser import FileChooserIconView</b></li>
+<li><b>from kivy.uix.scatter import Scatter</b></li>
+
+                        </ul>
+                    </li>
+                </ul>
+                <div style="justify-content: center; display: flex; "> <img width="45%" src="./images/Image_54.png" alt="">
+            </div>
+            </p>
+            <p>
+                <b style="color: blueviolet;">Step 4: Create add_sticker Method</b>
+                <ul>
+                    <li>
+                        After the <b>build()</b> method, create <b>add_sticker(self, instance)</b> method
+                    </li>
+                    <li>
+                        Inside the method, add <b>pass</b> for now
+                    </li>
+                </ul>
+                <div style="justify-content: center; display: flex; "> <img width="60%" src="./images/Image_55.png" alt="">
+            </div>
+            </p>
+            <p>
+                <b style="color: blueviolet;">Step 5: Bind Add Sticker Button</b>
+                <ul>
+                   <li>
+                    Inside <b>build()</b> method, after creating <b>add_btn</b>, add:<br> <b>add_btn.bind(on_press=self.add_sticker)</b>
+                   </li>
+                </ul>
+                <div style="justify-content: center; display: flex; "> <img width="60%" src="./images/Image_56.png" alt="">
+            </div>
+            </p>
+            <p>
+                <b style="color: blueviolet;">Step 6:  Import Popup and Create Basic Popup</b>
+                <ul>
+                   <li>
+                    Inside <b>add_sticker()</b> method, replace <b>pass</b> with: 
+<br><b>popup = Popup(title='Select Image(s)', size_hint=(0.9, 0.9))</b>
+                   </li>
+<li>Open the popup: <b>popup.open()</b></li>
+                </ul>
+                 <div style="justify-content: center; display: flex; "> <img width="55%" src="./images/Image_57.png" alt="">
+            </div>
+            </p>
+            <p>
+                <b style="color: blueviolet;">Step 7: Create a BoxLayout for the Popup Content</b>
+                <ul>
+                   <li>Inside <b>add_sticker()</b> method, before creating popup, add: <b>box = BoxLayout(orientation='vertical')</b></li>
+<li>Update popup creation to: <b>popup = Popup(title='Select Image(s)', content=box, size_hint=(0.9, 0.9))</b></li>
+                </ul>
+                <div style="justify-content: center; display: flex; "> <img width="60%" src="./images/Image_58.png" alt="">
+            </div>
+            </p>
+            <p>
+                <b style="color: blueviolet;">Step 8: Add File Chooser to Popup</b>
+                <ul>
+                    <li>Inside <b>add_sticker()</b> method, after creating <b>box</b>, add: <b>chooser = FileChooserIconView(filters=['*.png', '*.jpg', '*.jpeg'], multiselect=True)</b></li>
+<li>Add to box layout: <b>box.add_widget(chooser)</b></li>
+                </ul>
+                <div style="justify-content: center; display: flex; "> <img width="60%" src="./images/Image_59.png" alt="">
+            </div>
+            </p>
+            <p>
+                <b style="color: blueviolet;">Step 9: Add Select Button to Popup</b>
+                <ul>
+                    <li>
+                        Inside <b>add_sticker()</b> method, after adding chooser to box, create: <b>select_btn = Button(text="Select", size_hint=(1, 0.1))</b>
+                    </li>
+                    <li>Add to box layout: <b>box.add_widget(select_btn)</b></li>
+                </ul>
+               
+               <div style="justify-content: center; display: flex; "> <img width="70%" src="./images/Image_60.png" alt="">
+            </div>
+            </p>
+
+            <p>
+                <b style="color: blueviolet;">Step 10: Create select_image Nested Function</b>
+                <ul>
+                   <li>
+                    Inside the <b>add_sticker()</b> method, after adding the <b>chooser</b> to the <b>box</b> layout, define:
+<br><b> def select_image(instance):</b>
+                   </li>
+                   <li>
+                    Inside <b>select_image()</b>
+                    <ul>
+                        <li>Get selected files: 
+<br><b>selected = chooser.selection</b>
+</li>
+                        <li>
+                            Add condition to check if files are selected:
+ <br><b>if selected:</b>
+
+                        </li>
+                    </ul>
+                   </li>
+                </ul>
+               <div style="justify-content: center; display: flex; "> <img width="70%" src="./images/Image_61.png" alt="">
+               
+            </div>
+            </p>
+
+            <p>
+                <b style="color: blueviolet;">Step 11: Process and Display Selected Images</b>
+                <ul>
+                    <li>Inside the <b>if selected:</b> block in <b>select_image()</b> function, add loop: 
+<br><b>for file in selected:</b></li>
+<li>Inside the loop, create scatter: 
+<br><b>scatter = Scatter(size_hint=(None, None), size=(200, 200), pos=(200, 200))</b></li>
+<li>Create image: 
+<br><b>img = Image(source=file, size=(200, 200))</b></li>
+<li>Add image to scatter: 
+<br><b>scatter.add_widget(img)</b></li>
+<li>Add scatter to the board: 
+<br><b>self.board.add_widget(sticker)</b></li>
+<li>Inside the <b>if selected:</b> block, after the for loop, close the popup: <b>popup.dismiss()</b></li>
+                </ul>
+               <div style="justify-content: center; display: flex; "> <img width="70%" src="./images/Image_62.png" alt="">
+               
+            </div>
+            </p>
+
+
+
+
+           
+            
+
+            <br><br>
+
+        </section>
+    </main>
+
+
+
+
+    <br>
+
+    <button class="challenge-btn" onclick="window.location.href='challenges.html'">Challenges</button>
+    <br> <br>
+    <script>
+        //  const toggleBtn = document.getElementById('toggleBtn');
+        //     const outputImage = document.getElementById('outputImage');
+
+        //     toggleBtn.addEventListener('click', () => {
+        //         const isVisible = outputImage.style.display === 'block';
+        //         outputImage.style.display = isVisible ? 'none' : 'block';
+        //         toggleBtn.textContent = isVisible ? 'Show Output' : 'Hide Output';
+        //     });
+
+
+        const toggleBtn = document.getElementById('toggleBtn');
+        const images = document.querySelectorAll('.output-image');
+
+        toggleBtn.addEventListener('click', () => {
+            const isVisible = images[0].style.display === 'block';
+
+            images.forEach(img => {
+                img.style.display = isVisible ? 'none' : 'block';
+            });
+
+            toggleBtn.textContent = isVisible ? 'Show Output' : 'Hide Output';
+        });
+
+
+        document.getElementById('show-answer-btn1').addEventListener('click', function () {
+            var img1 = document.getElementById('answer-img1');
+
+            if (img1.style.display === 'none' || img1.style.display === '') {
+                img1.style.display = 'block';
+                // img3.style.display = 'block'; // Show answer-img3 as well
+                this.textContent = 'Hide Answer';
+            } else {
+                img1.style.display = 'none';
+                // img3.style.display = 'none'; // Hide answer-img3 as well
+                this.textContent = 'Show Answer';
+            }
+        });
+        // document.addEventListener('DOMContentLoaded', function () {
+        //     for (let i = 1; i <= 1; i++) {
+        //         const showAnswerBtn = document.getElementById('show-answer-btn' + i);
+        //         const img = document.getElementById('answer-img' + i);
+
+        //         // Create the container div
+        //         const container = document.createElement('div');
+        //         container.classList.add('image-container');
+        //         img.parentNode.insertBefore(container, img);
+        //         container.appendChild(img);
+
+        //         // Create the full-screen icon
+        //         const icon = document.createElement('span');
+        //         icon.classList.add('fullscreen-icon');
+        //         icon.innerHTML = '⛶';
+        //         icon.style.color = 'white'; 
+        //         icon.style.display = 'none'; // Initially hide the icon
+        //         container.appendChild(icon);
+
+        //         // Event listener to show/hide image and icon
+        //         showAnswerBtn.addEventListener('click', function() {
+        //             if (img.style.display === 'none' || img.style.display === '') {
+        //                 img.style.display = 'block';
+        //                 icon.style.display = 'block'; // Show the icon when the image is displayed
+        //                 this.textContent = 'Hide Code';
+        //             } else {
+        //                 img.style.display = 'none';
+        //                 icon.style.display = 'none'; // Hide the icon when the image is hidden
+        //                 this.textContent = 'Show Code';
+        //             }
+        //         });
+
+        //         // Add full-screen functionality
+        //         icon.addEventListener('click', function () {
+        //             openFullscreen(img.src);
+        //         });
+
+        //         img.style.display = 'none'; // Initially hide the image
+        //     }
+        // });
+
+
+        // function openFullscreen(imageSrc) {
+        //     let fullScreenWindow = window.open("");
+        //     fullScreenWindow.document.write(`<img src="${imageSrc}" style="width: 100%; height: auro;">`);
+        //     fullScreenWindow.document.body.style.margin = "0";
+        //     fullScreenWindow.document.body.style.overflow = "hidden";
+        // }
+        function openFullscreen(imageSrc) {
+            let fullScreenWindow = window.open("");
+            fullScreenWindow.document.write(`
+        <img src="${imageSrc}" style="display: block; max-width: 100%; max-height: 100vh; margin: auto;">
+    `);
+            fullScreenWindow.document.body.style.margin = "0";
+        }
+
+
+
+    </script>
+
+
+</body>
+
+</html>
